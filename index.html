@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>King Succes Portfolio</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -102,7 +103,7 @@
             <div class="mb-6 lg:hidden">
               <img
                 :src="image"
-                class="w-40 h-40 rounded-xl border-4 border-orange-400 object-cover shadow-md"
+                class="w-40 h-44 rounded-xl border-4 border-orange-400 object-cover shadow-md"
               />
             </div>
 
@@ -275,7 +276,7 @@
         return {
           open: false,
           active: "about",
-          image: "static/image.png",
+          image: "static/image.jpeg",
 
           menu: [
             { id: "about", label: "ABOUT" },
