@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>King Succes Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      section {
+        scroll-margin-top: 40px;
+      }
+
+      /* Soft gradient background */
+      .gradient-bg {
+        background: linear-gradient(to bottom right, #fff7ed, #ffffff, #fef3c7);
+      }
+
+      /* Card hover */
+      .card {
+        transition: all 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+      }
+
+      /* Social */
+      .social-icon {
+        @apply w-11 h-11 flex items-center justify-center rounded-full bg-gray-800 text-white hover:bg-orange-600 transition transform hover:scale-110;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800" x-data="app()">
+    <div class="flex h-screen overflow-hidden">
+      <!-- Sidebar -->
+      <aside
+        :class="open ? 'translate-x-0' : '-translate-x-full'"
+        class="fixed lg:static z-40 w-72 bg-gradient-to-b from-orange-700 to-orange-600 text-white flex flex-col items-center py-10 transform transition duration-300 lg:translate-x-0 lg:sticky top-0"
+      >
+        <label class="cursor-pointer group mb-6">
+          <img
+            :src="image"
+            class="w-32 h-32 rounded-full border-4 border-orange-400 object-cover group-hover:scale-105 transition"
+          />
+          <input type="file" class="hidden" @change="uploadImage" />
+        </label>
+
+        <h2 class="text-xl font-bold text-center">King Succes Exel</h2>
+        <p class="text-sm text-orange-200 text-center px-4 mt-1">
+          Developer & Creative Artist
+        </p>
+
+        <nav class="mt-8 space-y-3 text-sm w-full text-center">
+          <template x-for="item in menu">
+            <a
+              :href="'#'+item.id"
+              @click="open=false"
+              :class="active===item.id ? 'text-white font-bold scale-105' : 'text-orange-200'"
+              class="block hover:text-white transition transform"
+            >
+              <span x-text="item.label"></span>
+            </a>
+          </template>
+        </nav>
+      </aside>
+
+      <!-- Main -->
+      <div class="flex-1 overflow-y-auto">
+        <!-- Mobile Header -->
+        <div class="lg:hidden flex justify-between p-4 bg-white shadow">
+          <button @click="open=true">☰</button>
+        </div>
+
+        <!-- ABOUT -->
+        <section
+          id="about"
+          class="min-h-screen flex items-center px-6 lg:px-20 py-20 gradient-bg"
+        >
+          <div class="max-w-4xl">
+            <div class="mb-6 lg:hidden">
+              <img
+                :src="image"
+                class="w-40 h-40 rounded-xl border-4 border-orange-400 object-cover shadow-md"
+              />
+            </div>
+
+            <h1 class="text-5xl lg:text-6xl font-extrabold leading-tight">
+              <span class="text-gray-800">King Succes</span><br />
+              <span class="text-orange-600">Exel</span>
+            </h1>
+
+            <p class="mt-4 text-lg text-gray-500">
+              Kampala, Uganda · kingsucces1@gmail.com
+            </p>
+
+            <p class="mt-8 text-lg text-gray-600 leading-relaxed">
+              I’m a Computer Science graduate and Information Systems
+              postgraduate, combining technical expertise with creative
+              expression. I build scalable web applications, manage data
+              systems, and create digital experiences through design and music.
+              My focus is solving real-world problems using technology and
+              creativity.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-8 text-lg">
+              <a href="#" class="social-icon text-blue-700"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+              <a href="#" class="social-icon text-blue-500"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-icon text-red-600"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="px-6 lg:px-20 py-20 bg-white">
+          <h2 class="text-4xl font-bold mb-12">Experience</h2>
+          <div class="space-y-10 border-l-2 border-orange-500 pl-6">
+            <div>
+              <h3 class="text-xl font-semibold">
+                Freelance Developer & Designer
+              </h3>
+              <p class="text-sm text-gray-500">2018 – Present</p>
+              <p class="mt-2 text-gray-600">
+                Built responsive websites and designed brand visuals for
+                clients, delivering solutions that improve user engagement and
+                business results.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold">Music Coach & Producer</h3>
+              <p class="text-sm text-gray-500">2019 – Present</p>
+              <p class="mt-2 text-gray-600">
+                Coached and mentored young artists in music production,
+                composition, and performance.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold">
+                Digital Marketing Specialist
+              </h3>
+              <p class="text-sm text-gray-500">2020 – Present</p>
+              <p class="mt-2 text-gray-600">
+                Created content on Facebook, TikTok, and YouTube, growing
+                audience reach and engagement.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold">Database Management Intern</h3>
+              <p class="text-sm text-gray-500">2023</p>
+              <p class="mt-2 text-gray-600">
+                Optimized SQL databases and improved reporting systems.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="px-6 lg:px-20 py-20 gradient-bg">
+          <h2 class="text-4xl font-bold mb-12">Skills</h2>
+
+          <div class="grid md:grid-cols-2 gap-10">
+            <div
+              class="card bg-gradient-to-br from-orange-50 to-white p-6 rounded-xl shadow"
+            >
+              <h3 class="text-xl font-semibold mb-4 text-orange-700">
+                Technical
+              </h3>
+              <ul class="space-y-2 text-gray-600">
+                <li>HTML, CSS, JavaScript</li>
+                <li>Python, PHP, SQL</li>
+                <li>MySQL, MongoDB</li>
+                <li>Data Analysis (Excel)</li>
+                <li>Database Management</li>
+              </ul>
+            </div>
+
+            <div
+              class="card bg-gradient-to-br from-yellow-50 to-white p-6 rounded-xl shadow"
+            >
+              <h3 class="text-xl font-semibold mb-4 text-yellow-700">
+                Creative
+              </h3>
+              <ul class="space-y-2 text-gray-600">
+                <li>Graphic Design (Photoshop, Canva)</li>
+                <li>Music Production & Mixing</li>
+                <li>Video Editing</li>
+                <li>Digital Marketing & Ads</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="px-6 lg:px-20 py-20 bg-white">
+          <h2 class="text-4xl font-bold mb-12">Projects</h2>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div
+              class="card p-6 rounded-xl shadow bg-gradient-to-br from-orange-100 to-white"
+            >
+              <h3 class="text-xl font-semibold">Portfolio Website</h3>
+              <p class="mt-2 text-gray-600">Responsive personal website.</p>
+            </div>
+
+            <div
+              class="card p-6 rounded-xl shadow bg-gradient-to-br from-yellow-100 to-white"
+            >
+              <h3 class="text-xl font-semibold">E-commerce Website</h3>
+              <p class="mt-2 text-gray-600">Online store with improved UX.</p>
+            </div>
+
+            <div
+              class="card p-6 rounded-xl shadow bg-gradient-to-br from-orange-50 to-white"
+            >
+              <h3 class="text-xl font-semibold">Student Database System</h3>
+              <p class="mt-2 text-gray-600">System for managing records.</p>
+            </div>
+
+            <div
+              class="card p-6 rounded-xl shadow bg-gradient-to-br from-yellow-50 to-white"
+            >
+              <h3 class="text-xl font-semibold">Financial Tracking System</h3>
+              <p class="mt-2 text-gray-600">Automated budget tracking.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education" class="px-6 lg:px-20 py-20 gradient-bg">
+          <h2 class="text-4xl font-bold mb-12">Education</h2>
+
+          <div class="space-y-4 text-lg text-gray-600">
+            <p>🎓 MSc Information Systems (Expected 2026)</p>
+            <p>🎓 BSc Computer Science (2023)</p>
+            <p>🎓 A-Level Accounting (2016)</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      function app() {
+        return {
+          open: false,
+          active: "about",
+          image: "static/image.png",
+
+          menu: [
+            { id: "about", label: "ABOUT" },
+            { id: "experience", label: "EXPERIENCE" },
+            { id: "skills", label: "SKILLS" },
+            { id: "projects", label: "PROJECTS" },
+            { id: "education", label: "EDUCATION" },
+          ],
+
+          uploadImage(e) {
+            const file = e.target.files[0];
+            if (file) {
+              this.image = URL.createObjectURL(file);
+            }
+          },
+
+          init() {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((e) => {
+                  if (e.isIntersecting) {
+                    this.active = e.target.id;
+                  }
+                });
+              },
+              { threshold: 0.5 },
+            );
+
+            document
+              .querySelectorAll("section")
+              .forEach((s) => observer.observe(s));
+          },
+        };
+      }
+    </script>
+  </body>
+</html>
